@@ -318,5 +318,13 @@ if exists("v:vim_did_enter") && v:vim_did_enter
   call <sid>on_window_changed('VimEnter')
 endif
 
+" Try to load Lua configuration if available
+lua << EOF
+local ok, airline = pcall(require, 'vim-airline')
+if ok then
+  airline.setup()
+end
+EOF
+
 let &cpo = s:save_cpo
 unlet s:save_cpo
